@@ -81,7 +81,22 @@
         <input type="hidden" id="editId">
         <label>Student name<input id="studentName" required maxlength="60" placeholder="e.g. Aisha Kumar"></label>
         <label>Roll number<input id="rollNumber" required maxlength="20" placeholder="e.g. IT001"></label>
+ <label>Register Number
+  <input id="registerNumber" required maxlength="30"
+    placeholder="e.g. 32412651001">
+</label>
 
+<label>Branch
+  <select id="branch" required>
+    <option value="">Select Branch</option>
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+    <option value="ECE">ECE</option>
+    <option value="EEE">EEE</option>
+    <option value="MECH">MECH</option>
+    <option value="CIVIL">CIVIL</option>
+  </select>
+</label>
 <div class="form-grid">
   <label>Mathematics <span>(/100)</span>
     <input type="number" id="mathMarks" min="0" max="100" required>
