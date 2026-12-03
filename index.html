@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Marks Analysis Dashboard" />
+  <title>GradeScope | Student Marks Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">G</span><span>Grade<span class="brand-light">Scope</span></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#students"><span>♙</span> Students</a>
+      <a class="nav-link" href="#analytics"><span>▥</span> Analytics</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-note"><div class="note-icon">✦</div><strong>Keep improving</strong><p>Small insights can make a big difference in student success.</p></div>
+      <div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Academic workspace</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><div class="eyebrow">ACADEMIC OVERVIEW</div><h1>Student performance</h1><p class="subheading">Monitor results, understand trends, and support better outcomes.</p></div>
+      <div class="top-actions"><span class="date-pill" id="today"></span><button class="btn btn-primary" id="addStudentTop">＋ Add student</button></div>
+    </header>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading"><div><h2>Overview</h2><p>Here's how your class is performing.</p></div><button class="btn btn-outline" id="resetDemo">↺ Reset demo data</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon purple">♙</span></div><div class="stat-value" id="totalStudents">0</div><div class="stat-foot">Students in this class</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Class average</span><span class="stat-icon blue">％</span></div><div class="stat-value" id="classAverage">0%</div><div class="stat-foot">Average overall percentage</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Pass percentage</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="passPercentage">0%</div><div class="stat-foot"><span id="passCount">0</span> students passed</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Highest percentage</span><span class="stat-icon orange">↗</span></div><div class="stat-value" id="highestScore">0%</div><div class="stat-foot" id="topperName">No student data</div></article>
+      </div>
+    </section>
+
+    <section id="analytics" class="section">
+      <div class="section-heading"><div><h2>Performance analytics</h2><p>Explore subject averages and grade distribution.</p></div></div>
+      <div class="charts-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Subject-wise average</h3><p>Average marks across all students</p></div><span class="chart-tag">OUT OF 100</span></div><div class="chart-wrap"><canvas id="subjectChart"></canvas></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Grade distribution</h3><p>Students grouped by grade</p></div></div><div class="chart-wrap doughnut-wrap"><canvas id="gradeChart"></canvas></div><div id="gradeLegend" class="grade-legend"></div></article>
+      </div>
+    </section>
+
+    <section id="students" class="section">
+      <div class="section-heading"><div><h2>Student records</h2><p>Manage student details and marks.</p></div><button class="btn btn-outline" id="exportCsv">↓ Export CSV</button></div>
+      <div class="panel table-panel">
+        <div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name or roll number..." /></div><select id="statusFilter" aria-label="Filter by result"><option value="all">All results</option><option value="Pass">Passed</option><option value="Fail">Failed</option></select></div>
+        <div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>MATHEMATICS</th><th>SCIENCE</th><th>ENGLISH</th><th>AVERAGE</th><th>GRADE</th><th>RESULT</th><th></th></tr></thead><tbody id="studentTable"></tbody></table></div>
+        <div class="table-footer"><span id="recordCount">Showing 0 students</span><span>Pass mark: 35 per subject</span></div>
+      </div>
+    </section>
+    <footer>GradeScope <span>•</span> Student Marks Analysis System</footer>
+  </main>
+
+  <div class="modal-backdrop" id="studentModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-heading"><div><div class="eyebrow">STUDENT RECORD</div><h2 id="modalTitle">Add student</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="studentForm">
+        <input type="hidden" id="editId">
+        <label>Student name<input id="studentName" required maxlength="60" placeholder="e.g. Aisha Kumar"></label>
+        <label>Roll number<input id="rollNumber" required maxlength="20" placeholder="e.g. IT001"></label>
+        <div class="form-grid">
+          <label>Mathematics <span>(/100)</span><input type="number" id="mathMarks" min="0" max="100" required></label>
+          <label>Science <span>(/100)</span><input type="number" id="scienceMarks" min="0" max="100" required></label>
+          <label>English <span>(/100)</span><input type="number" id="englishMarks" min="0" max="100" required></label>
+        </div>
+        <p class="form-hint">A student passes when they score at least 35 in every subject.</p>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save student</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
