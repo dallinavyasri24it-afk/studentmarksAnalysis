@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Student Marks Analysis Dashboard" />
-  <title>GradeScope | Student Marks Analysis</title>
+  <title>GradeScope | Student Marks Analysis </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -54,7 +54,20 @@
       <div class="section-heading"><div><h2>Student records</h2><p>Manage student details and marks.</p></div><button class="btn btn-outline" id="exportCsv">↓ Export CSV</button></div>
       <div class="panel table-panel">
         <div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name or roll number..." /></div><select id="statusFilter" aria-label="Filter by result"><option value="all">All results</option><option value="Pass">Passed</option><option value="Fail">Failed</option></select></div>
-        <div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>MATHEMATICS</th><th>SCIENCE</th><th>ENGLISH</th><th>AVERAGE</th><th>GRADE</th><th>RESULT</th><th></th></tr></thead><tbody id="studentTable"></tbody></table></div>
+        <div class="table-scroll"><table><thead>
+  <tr>
+    <th>STUDENT</th>
+    <th>ROLL NUMBER</th>
+    <th>MATHEMATICS</th>
+    <th>SCIENCE</th>
+    <th>ENGLISH</th>
+    <th>COMPUTER SCIENCE</th>
+    <th>AVERAGE</th>
+    <th>GRADE</th>
+    <th>RESULT</th>
+    <th></th>
+  </tr>
+</thead>><tbody id="studentTable"></tbody></table></div>
         <div class="table-footer"><span id="recordCount">Showing 0 students</span><span>Pass mark: 35 per subject</span></div>
       </div>
     </section>
@@ -68,11 +81,25 @@
         <input type="hidden" id="editId">
         <label>Student name<input id="studentName" required maxlength="60" placeholder="e.g. Aisha Kumar"></label>
         <label>Roll number<input id="rollNumber" required maxlength="20" placeholder="e.g. IT001"></label>
-        <div class="form-grid">
-          <label>Mathematics <span>(/100)</span><input type="number" id="mathMarks" min="0" max="100" required></label>
-          <label>Science <span>(/100)</span><input type="number" id="scienceMarks" min="0" max="100" required></label>
-          <label>English <span>(/100)</span><input type="number" id="englishMarks" min="0" max="100" required></label>
-        </div>
+
+<div class="form-grid">
+  <label>Mathematics <span>(/100)</span>
+    <input type="number" id="mathMarks" min="0" max="100" required>
+  </label>
+
+  <label>Science <span>(/100)</span>
+    <input type="number" id="scienceMarks" min="0" max="100" required>
+  </label>
+
+  <label>English <span>(/100)</span>
+    <input type="number" id="englishMarks" min="0" max="100" required>
+  </label>
+
+  <label>Computer Science <span>(/100)</span>
+    <input type="number" id="computerMarks" min="0" max="100" required>
+  </label>
+</div>
+        
         <p class="form-hint">A student passes when they score at least 35 in every subject.</p>
         <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save student</button></div>
       </form>
