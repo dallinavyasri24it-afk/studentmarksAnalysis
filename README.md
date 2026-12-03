@@ -30,3 +30,5 @@ A responsive student marks dashboard built with HTML, CSS, JavaScript, Chart.js,
 - LocalStorage data is stored separately in each browser and device. It is not shared between users or synced to a central database.
 - Chart.js is loaded from jsDelivr, so an internet connection is needed for charts.
 - This is a front-end demo, not a secure production student information system. Do not store confidential student records in it.
+
+
